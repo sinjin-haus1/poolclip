@@ -1,0 +1,11 @@
+import { ApolloClient, InMemoryCache, HttpLink } from '@apollo/client';
+
+const httpLink = new HttpLink({
+  uri: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000/graphql',
+});
+
+export const apolloClient = new ApolloClient({
+  link: httpLink,
+  cache: new InMemoryCache(),
+  defaultOptions: { query: { fetchPolicy: 'network-only' } },
+});
